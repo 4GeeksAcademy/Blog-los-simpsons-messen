@@ -1,19 +1,32 @@
-import { Link } from "react-router-dom";
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import useGlobalReducer from "../hooks/useGlobalReducer";
+import "./Navbar.css";
 
 export const Navbar = () => {
+  const navigate = useNavigate();
+  const { store } = useGlobalReducer();
 
-	return (
-		<nav className="navbar navbar-light bg-light">
-			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">React Boilerplate</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/demo">
-						<button className="btn btn-primary">Check the Context in action</button>
-					</Link>
-				</div>
-			</div>
-		</nav>
-	);
+  return (
+    <nav className="simpsons-nav">
+      <div className="nav-logo" onClick={() => navigate("/")}>
+        The Simpsons <span>Universe</span>
+      </div>
+      <div className="nav-links">
+        <button className="nav-link" onClick={() => navigate("/")}>
+          Characters
+        </button>
+        <button className="nav-link" onClick={() => navigate("/?tab=episodes")}>
+          Episodes
+        </button>
+        <button className="nav-link" onClick={() => navigate("/?tab=locations")}>
+          Locations
+        </button>
+        <button className="fav-btn" onClick={() => navigate("/favorites")}>
+          Favorites
+          <div className="fav-badge">{store.favorites.length}</div>
+        </button>
+      </div>
+    </nav>
+  );
 };

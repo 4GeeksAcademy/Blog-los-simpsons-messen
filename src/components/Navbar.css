@@ -1,0 +1,83 @@
+.simpsons-nav {
+  background: #F2A65A;
+  border-bottom: 4px solid #d4883a;
+  padding: 0 1.5rem;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  animation: slideDown 0.4s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.nav-logo {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fff;
+  font-style: italic;
+  text-shadow: 2px 2px 0 #d4883a;
+  cursor: pointer;
+}
+
+.nav-logo span { color: #7B3F8C; }
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.nav-link {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nav-link:hover {
+  background: #fff;
+  color: #F2A65A;
+  border-color: #fff;
+}
+
+.fav-btn {
+  background: #7B3F8C;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.fav-btn:hover { background: #5e2d6e; }
+
+.fav-badge {
+  background: #fff;
+  color: #7B3F8C;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
